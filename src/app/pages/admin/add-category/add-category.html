@@ -1,0 +1,65 @@
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-5 col-md-8">
+
+<div #formCard class="card shadow-lg p-4 rounded-4">
+
+<h4 class="text-center text-success mb-4">
+Add Category
+</h4>
+
+<form (ngSubmit)="saveCategory()">
+
+<div class="mb-3">
+
+<label class="form-label">
+Category Name
+</label>
+
+<input
+type="text"
+name="categoryname"
+[(ngModel)]="categoryname"
+class="form-control form-control-lg rounded-3"
+required>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+Category Image
+</label>
+
+<input
+type="file"
+class="form-control form-control-lg rounded-3"
+accept="image/*"
+(change)="onFileSelect($event)"
+required>
+
+</div>
+
+<div class="d-grid">
+
+<button
+type="submit"
+class="btn btn-success btn-lg rounded-3">
+
+Save Category
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

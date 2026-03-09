@@ -1,0 +1,118 @@
+<div class="container mt-4">
+
+<h3 class="mb-4 text-primary fw-bold">Products</h3>
+
+<div class="row g-4">
+
+<div class="col-md-3" *ngFor="let item of products">
+
+<div class="card shadow-sm">
+
+<img
+ [src]="'https://localhost:7238'+item.imagepath"
+class="card-img-top"
+style="height:200px;object-fit:cover">
+<div class="card-body text-center">
+
+<h6>{{item.productname}}</h6>
+
+
+<p class="text-success fw-bold">
+₹ {{item.price}}
+</p>
+
+<button class="btn btn-warning btn-sm"
+(click)="openEditModal(item.product_id)">
+Edit
+</button>
+
+<button class="btn btn-danger btn-sm"
+(click)="deleteProduct(item.product_id)">
+Delete
+</button>
+
+</div>
+</div>
+</div>
+
+</div>
+
+<h3 class="mt-5">Analytics</h3>
+
+<div class="row">
+
+<div class="col-md-6">
+<canvas id="priceChart"></canvas>
+</div>
+
+<div class="col-md-6">
+<canvas id="priceRangeChart"></canvas>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- EDIT MODAL -->
+
+<div class="modal fade" id="editModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+<h5 class="modal-title">Update Product</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+<input type="hidden" [(ngModel)]="editProduct.product_id">
+
+<div class="mb-3">
+<label>Product Name</label>
+<input type="text" class="form-control"
+[(ngModel)]="editProduct.productname">
+</div>
+
+<div class="mb-3">
+<label>Price</label>
+<input type="number" class="form-control"
+[(ngModel)]="editProduct.price">
+</div>
+
+<div class="mb-3">
+<label>Image</label>
+<input type="file"
+id="editImage"
+class="form-control"
+(change)="previewImage($event)">
+</div>
+
+<div class="text-center">
+<img 
+[src]="previewUrl ? previewUrl : ('https://localhost:7238' + editProduct.imagepath)"
+style="width:120px;height:120px;object-fit:cover;border-radius:10px">
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn btn-secondary" data-bs-dismiss="modal">
+Cancel
+</button>
+
+<button class="btn btn-primary" (click)="updateProduct()">
+Update
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

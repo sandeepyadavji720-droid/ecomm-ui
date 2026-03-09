@@ -1,0 +1,82 @@
+<div class="container d-flex flex-column align-items-center mt-4">
+
+<div class="welcome-card w-100" style="max-width:500px;">
+👋 Welcome to your profile, <strong>{{user.name}}</strong>!
+</div>
+
+<div class="card shadow p-4 profile-card w-100" style="max-width:450px;">
+
+<div class="text-center">
+
+<img src="https://localhost:7238/content/images/profile.png"
+class="rounded-circle mb-3"
+style="width:110px;height:110px;object-fit:cover">
+
+</div>
+
+<table class="table table-borderless mb-3">
+
+<tr>
+<th>Name</th>
+<td>{{user.name}}</td>
+</tr>
+
+<tr>
+<th>Email</th>
+<td>{{user.email}}</td>
+</tr>
+
+</table>
+
+<div class="text-center">
+
+<button class="btn btn-primary btn-sm me-2"
+(click)="openEdit()">
+Edit
+</button>
+
+<button class="btn btn-danger btn-sm"
+(click)="deleteUser()">
+Delete
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- EDIT MODAL -->
+
+<div class="modal fade" id="editModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content p-3">
+
+<h5>Edit Profile</h5>
+
+<input type="text"
+class="form-control mb-2"
+[(ngModel)]="editUser.name">
+
+<input type="text"
+class="form-control mb-3"
+[(ngModel)]="editUser.email">
+
+<button class="btn btn-success"
+(click)="updateUser()">
+Save
+</button>
+
+<button class="btn btn-secondary"
+data-bs-dismiss="modal">
+Cancel
+</button>
+
+</div>
+
+</div>
+
+</div>

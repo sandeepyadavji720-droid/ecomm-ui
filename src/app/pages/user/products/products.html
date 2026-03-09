@@ -1,0 +1,97 @@
+<div class="top-counter-box">
+
+<div class="counter-card">
+📦 Available: {{totalAvailable}}
+</div>
+
+<div class="counter-card wishlist">
+❤️ Wishlist: {{totalWishlist}}
+</div>
+
+<div class="counter-card cart">
+🛒 Cart: {{totalCart}}
+</div>
+
+</div>
+
+<!-- CATEGORY -->
+
+<div *ngIf="!categoryId">
+
+<h3 class="text-center">Categories</h3>
+
+<div class="row">
+
+<div class="col-lg-3 mb-4"
+*ngFor="let c of categories">
+
+<div class="card">
+
+<img [src]="'https://localhost:7238'+c.imagepath">
+
+<div class="card-body text-center">
+
+<h5>{{c.categoryName}}</h5>
+
+<button class="btn btn-danger"
+(click)="openCategory(c.categoryId)">
+
+Explore
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PRODUCTS -->
+
+<div *ngIf="categoryId">
+
+<h3 class="text-center">Products</h3>
+
+<div class="row">
+
+<div class="col-lg-3 mb-4"
+*ngFor="let p of products">
+
+<div class="card">
+
+<img [src]="'https://localhost:7238'+p.imagepath" >
+
+
+<div class="card-body text-center">
+
+<h6>{{p.productname}}</h6>
+
+<p>₹ {{p.price}}</p>
+
+<button class="btn btn-outline-danger"
+(click)="addToWishlist(p.productname,p.price,p.imagepath)">
+
+Wishlist
+
+</button>
+
+<button class="btn btn-danger mt-2"
+(click)="addToCart(p.productname,p.price)">
+
+Add To Cart
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

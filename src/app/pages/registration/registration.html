@@ -1,0 +1,55 @@
+<div class="container">
+<div class="row">
+
+<div class="col-md-6 col-lg-5 mx-auto">
+
+<h3 class="text-center mb-4">Registration Form</h3>
+
+<form (ngSubmit)="registerUser()">
+
+<div class="mb-3">
+<label class="form-label">Name</label>
+<input type="text"
+class="form-control"
+[(ngModel)]="name"
+name="name"
+placeholder="Enter your name">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Email</label>
+<input type="email"
+class="form-control"
+[(ngModel)]="email"
+name="email"
+placeholder="Enter your email">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Password</label>
+<input type="password"
+class="form-control"
+[(ngModel)]="password"
+name="password"
+placeholder="Enter your password">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Role</label>
+<input type="text"
+class="form-control"
+[(ngModel)]="role"
+name="role"
+placeholder="Enter your role">
+</div>
+
+<div class="d-grid">
+<button class="btn btn-primary">Register</button>
+</div>
+
+</form>
+
+</div>
+
+</div>
+</div>

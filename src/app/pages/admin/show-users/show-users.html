@@ -1,0 +1,137 @@
+<div class="container mt-4">
+
+<h3 class="page-title">👥 Manage Users</h3>
+
+<div class="card table-card">
+<div class="card-body p-0">
+
+<table class="table table-hover mb-0 text-center">
+
+<thead class="table-dark">
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Role</th>
+<th>Password</th>
+<th width="180">Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let user of users">
+
+<td>{{user.name}}</td>
+<td>{{user.email}}</td>
+
+<td>
+<span class="badge"
+[class.bg-danger]="user.role.toLowerCase()=='admin'"
+[class.bg-primary]="user.role.toLowerCase()!='admin'">
+
+{{user.role}}
+
+</span>
+</td>
+
+<td>••••••</td>
+
+<td>
+
+<button class="btn btn-sm btn-warning me-1"
+(click)="openEditModal(user)">
+✏ Edit
+</button>
+
+<button class="btn btn-sm btn-danger"
+(click)="deleteUser(user.email)">
+🗑 Delete
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+</table>
+
+</div>
+</div>
+
+</div>
+
+<!-- ================= EDIT USER MODAL ================= -->
+
+<div class="modal fade" id="editUserModal">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+<h5 class="modal-title">Edit User</h5>
+
+<button type="button"
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<div class="mb-3">
+<label>Name</label>
+<input type="text"
+[(ngModel)]="editUserData.name"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Email</label>
+<input type="text"
+[(ngModel)]="editUserData.email"
+class="form-control"
+readonly>
+</div>
+
+<div class="mb-3">
+<label>Password</label>
+<input type="text"
+[(ngModel)]="editUserData.password"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Role</label>
+
+<select
+[(ngModel)]="editUserData.role"
+class="form-control">
+
+<option value="User">User</option>
+<option value="Admin">Admin</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn btn-success"
+(click)="updateUser()">
+Save Changes
+</button>
+
+<button class="btn btn-secondary"
+data-bs-dismiss="modal">
+Cancel
+</button>
+
+</div>
+
+</div>
+</div>
+</div>

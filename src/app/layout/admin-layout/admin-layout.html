@@ -1,0 +1,49 @@
+<div class="d-flex">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar p-3">
+
+    <h4 class="text-center mb-4">Admin Panel</h4>
+
+    <ul class="nav flex-column">
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" routerLink="/admin/dashboard">
+          📊 Dashboard
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" routerLink="/admin/add-category">
+          + Add Category
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" routerLink="/admin/add-product">
+          🛒 Add Product
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" routerLink="/admin/show-users">
+          👥 Show All User
+        </a>
+      </li>
+
+      <li class="nav-item mt-4">
+        <a class="nav-link text-danger" routerLink="/login">
+          🚪 Logout
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

@@ -1,0 +1,92 @@
+<div class="container mt-4">
+
+<h3 class="mb-3 text-primary fw-bold">All Categories</h3>
+
+<div class="mb-4">
+<input
+type="text"
+class="form-control"
+placeholder="🔍 Search categories by name..."
+(input)="searchCategory($event)">
+</div>
+
+<div class="row g-4">
+
+<div
+class="col-lg-3 col-md-4 col-sm-6"
+*ngFor="let item of filteredCategories">
+
+<div class="card category-card shadow-sm rounded-4 overflow-hidden">
+
+<div
+class="card-img-wrapper position-relative"
+(click)="openCategory(item.categoryId)">
+
+<img
+[src]="'https://localhost:7238/' + item.imagepath"
+class="card-img-top img-fluid"
+[alt]="item.categoryName">
+
+
+<div class="overlay d-flex justify-content-center align-items-center">
+<span class="text-white fw-bold">View</span>
+</div>
+
+<div class="action-buttons">
+
+<button
+type="button"
+class="btn btn-sm btn-light"
+(click)="editCategory(item.categoryId,item.categoryName,item.imagepath); $event.stopPropagation()">
+✏
+</button>
+
+<button
+type="button"
+class="btn btn-sm btn-danger"
+(click)="deleteCategory(item.categoryId); $event.stopPropagation()">
+🗑
+</button>
+
+</div>
+
+</div>
+
+<div class="card-body text-center">
+<h5 class="fw-bold">{{item.categoryName}}</h5>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<h3 class="mb-4 text-primary fw-bold mt-5">Analytics</h3>
+
+<div class="row g-4">
+
+<div class="col-lg-4 col-md-6">
+<div class="card shadow-sm rounded-4 p-3 h-100">
+<h5 class="fw-bold mb-3">Monthly Sales</h5>
+<canvas id="salesChart" height="200"></canvas>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-6">
+<div class="card shadow-sm rounded-4 p-3 h-100">
+<h5 class="fw-bold mb-3">User Status</h5>
+<canvas id="usersChart" height="200"></canvas>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-12">
+<div class="card shadow-sm rounded-4 p-3 h-100">
+<h5 class="fw-bold mb-3">Products by Category</h5>
+<canvas id="categoryChart" height="200"></canvas>
+</div>
+</div>
+
+</div>
+
+</div>

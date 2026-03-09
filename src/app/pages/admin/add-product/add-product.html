@@ -1,0 +1,114 @@
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-5 col-md-8">
+
+<!-- FORM CARD -->
+
+<div #formCard class="card shadow-lg p-4 rounded-4" *ngIf="!showSuccess">
+
+<h4 class="text-center text-primary mb-4">
+Add Product
+</h4>
+
+<form (ngSubmit)="saveProduct()">
+
+<div class="mb-3">
+
+<label>Product Name</label>
+
+<input
+type="text"
+[(ngModel)]="productname"
+name="productname"
+class="form-control form-control-lg"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Price</label>
+
+<input
+type="number"
+[(ngModel)]="price"
+name="price"
+class="form-control form-control-lg"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Select Category</label>
+
+<select
+[(ngModel)]="categoryId"
+name="categoryId"
+class="form-select form-select-lg"
+required>
+
+<option value="">-- Select Category --</option>
+
+<option *ngFor="let c of categories" [value]="c.categoryId">
+{{c.categoryName}}
+</option>
+
+</select>
+
+</div>
+
+<div class="mb-4">
+
+<label>Product Image</label>
+
+<input
+type="file"
+class="form-control form-control-lg"
+accept="image/*"
+(change)="onFileSelect($event)"
+required>
+
+</div>
+
+<div class="d-grid">
+
+<button
+type="submit"
+class="btn btn-primary btn-lg">
+
+Save Product
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- SUCCESS MESSAGE -->
+
+<div class="text-center p-5 shadow rounded-4" *ngIf="showSuccess">
+
+<h4 class="text-success">
+✅ Product Added Successfully!
+</h4>
+
+<button
+class="btn btn-outline-primary mt-3"
+(click)="addAnother()">
+
+Add Another Product
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
